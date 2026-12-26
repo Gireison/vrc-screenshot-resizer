@@ -1,4 +1,4 @@
-// Settings window: tab 1 = settings, tab 2 = restore deleted pictures
+// Settings window: tab 1 = settings, tab 2 = recreate deleted copies
 
 using System;
 using System.Collections.Generic;
@@ -36,7 +36,7 @@ namespace VrcResizer
         // Tab 2
         ListView list;
         CheckBox cbOnlyDeleted;
-        Button btnAll, btnRefresh, btnRestore;
+        Button btnAll, btnRefresh, btnRecreate;
         Label lblStatus;
         PictureBox preview;
         System.Windows.Forms.Timer pollTimer, previewTimer;
@@ -45,7 +45,7 @@ namespace VrcResizer
         readonly HashSet<string> requested = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly object previewLock = new object();
         volatile int previewToken;
-        int searchToken, restored;
+        int searchToken, recreated;
         bool filling, searching;
 
         public SettingsForm(Settings current, Func<Worker> getWorker, Action<Settings> onSave, Action onWizard = null)
@@ -68,9 +68,9 @@ namespace VrcResizer
 
             tabs = new TabControl { Dock = DockStyle.Fill, Padding = new Point(12, 5) };
             var page1 = new TabPage(L.T("Settings")) { UseVisualStyleBackColor = true, Padding = new Padding(12) };
-            var page2 = new TabPage(L.T("Restore deleted pictures")) { UseVisualStyleBackColor = true, Padding = new Padding(12) };
+            var page2 = new TabPage(L.T("Recreate deleted copies")) { UseVisualStyleBackColor = true, Padding = new Padding(12) };
             page1.Controls.Add(BuildSettingsPage());
-            page2.Controls.Add(BuildRestorePage());
+            page2.Controls.Add(BuildRecreatePage());
             tabs.TabPages.Add(page1);
             tabs.TabPages.Add(page2);
             Controls.Add(tabs);
@@ -284,8 +284,8 @@ namespace VrcResizer
             Close();
         }
 
-        // ------------------------------------------------------------ Tab 2: Restore
-        Control BuildRestorePage()
+        // ------------------------------------------------------------ Tab 2: Recreate
+        Control BuildRecreatePage()
         {
             var g = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 4 };
             g.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 66));
@@ -297,7 +297,7 @@ namespace VrcResizer
 
             var info = new Label
             {
-                Text = L.T("Originals without a resized picture. Tick the ones you want and restore them; double-click opens the original."),
+                Text = L.T("Originals whose resized copy is missing. Tick the ones to resize again; double-click opens the original."),
                 AutoSize = true, Margin = new Padding(3, 3, 3, 8)
             };
             g.Controls.Add(info, 0, 0);
@@ -315,7 +315,7 @@ namespace VrcResizer
                 if (filling) return;
                 var path = (string)e.Item.Tag;
                 if (e.Item.Checked) selected.Add(path); else selected.Remove(path);
-                UpdateRestoreUi();
+                UpdateRecreateUi();
             };
             list.SelectedIndexChanged += (s, e) => { previewToken++; previewTimer.Stop(); previewTimer.Start(); };
             list.MouseDoubleClick += (s, e) =>
@@ -336,17 +336,17 @@ namespace VrcResizer
             g.Controls.Add(lblStatus, 0, 2);
             g.SetColumnSpan(lblStatus, 2);
 
-            btnRestore = MakeButton(L.T("Restore selected"));
+            btnRecreate = MakeButton(L.T("Resize selected again"));
             btnAll = MakeButton(L.T("Select all"));
             btnRefresh = MakeButton(L.T("Refresh"));
             cbOnlyDeleted = Check(L.T("Show deleted only"));
             cbOnlyDeleted.Margin = new Padding(12, 6, 3, 3);
-            btnRestore.Click += (s, e) => RestoreSelected();
+            btnRecreate.Click += (s, e) => RecreateSelected();
             btnAll.Click += (s, e) => ToggleAll();
             btnRefresh.Click += (s, e) => RefreshMissing();
             cbOnlyDeleted.CheckedChanged += (s, e) => FillList();
             var buttons = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0) };
-            buttons.Controls.AddRange(new Control[] { btnRestore, btnAll, btnRefresh, cbOnlyDeleted });
+            buttons.Controls.AddRange(new Control[] { btnRecreate, btnAll, btnRefresh, cbOnlyDeleted });
             g.Controls.Add(buttons, 0, 3);
             g.SetColumnSpan(buttons, 2);
             return g;
@@ -365,7 +365,7 @@ namespace VrcResizer
             var w = getWorker();
             int token = ++searchToken;
             searching = true;
-            UpdateRestoreUi();
+            UpdateRecreateUi();
             ThreadPool.QueueUserWorkItem(_ =>
             {
                 List<MissingPicture> result;
@@ -407,13 +407,13 @@ namespace VrcResizer
             FitColumns();
             previewToken++;
             SetPreview(null);
-            UpdateRestoreUi();
+            UpdateRecreateUi();
         }
 
-        void UpdateRestoreUi()
+        void UpdateRecreateUi()
         {
-            btnRestore.Enabled = selected.Count > 0 && !searching;
-            btnRestore.Text = selected.Count > 0 ? L.T("Restore selected ({0})", selected.Count) : L.T("Restore selected");
+            btnRecreate.Enabled = selected.Count > 0 && !searching;
+            btnRecreate.Text = selected.Count > 0 ? L.T("Resize selected again ({0})", selected.Count) : L.T("Resize selected again");
             btnAll.Enabled = list.Items.Count > 0;
             btnAll.Text = list.Items.Count > 0 && selected.Count >= list.Items.Count ? L.T("Clear selection") : L.T("Select all");
 
@@ -423,7 +423,7 @@ namespace VrcResizer
             else if (w.ConfigError != null) text = w.ConfigError;
             else if (w.SourceMissing) text = L.T("Screenshot folder not found.");
             else if (requested.Count > 0) text = L.T(w.Paused ? "{0} picture(s) waiting - the app is paused, please resume it in the tray menu." : "Creating {0} picture(s)…", requested.Count);
-            else if (restored > 0) text = L.T("{0} picture(s) restored. {1} still missing.", restored, list.Items.Count);
+            else if (recreated > 0) text = L.T("{0} picture(s) resized again. {1} still missing.", recreated, list.Items.Count);
             else text = list.Items.Count == 0 ? L.T("No pictures are missing.") : L.T("{0} picture(s) without a resized version.", list.Items.Count);
             lblStatus.Text = text;
         }
@@ -440,14 +440,14 @@ namespace VrcResizer
             }
             list.EndUpdate();
             filling = false;
-            UpdateRestoreUi();
+            UpdateRecreateUi();
         }
 
-        internal void RestoreSelected()
+        internal void RecreateSelected()
         {
             var paths = selected.ToList();
             if (paths.Count == 0) return;
-            if (requested.Count == 0) restored = 0;
+            if (requested.Count == 0) recreated = 0;
             getWorker().Recreate(paths);
             foreach (var p in paths) requested.Add(p);
             selected.Clear();
@@ -464,12 +464,12 @@ namespace VrcResizer
             foreach (var p in done.Concat(gone)) requested.Remove(p);
             if (done.Count > 0 || gone.Count > 0)
             {
-                restored += done.Count;
+                recreated += done.Count;
                 var set = new HashSet<string>(done, StringComparer.OrdinalIgnoreCase);
                 missing.RemoveAll(x => set.Contains(x.Path));
                 FillList();
             }
-            else UpdateRestoreUi();
+            else UpdateRecreateUi();
             if (requested.Count == 0) pollTimer.Stop();
         }
 

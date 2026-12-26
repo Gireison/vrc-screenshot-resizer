@@ -16,7 +16,7 @@ Your originals are never changed.
 - **PNG or JPG** output; PNG keeps embedded text such as the world name
 - **Copy to clipboard:** pick a picture from a thumbnail view and paste it anywhere
 - **Catches up:** resizes pictures taken while the app was closed, and redoes originals you rotated or edited later
-- **Restore:** resized pictures you delete stay deleted, but you can bring back any of them
+- **Recreate:** resized copies you delete stay deleted, but the app can make them again from the originals
 - **Gentle:** runs at low priority so VRChat comes first
 - **Private:** works entirely on your PC and doesn't connect to the internet
 - **Five languages:** English, German, Spanish, Italian and Japanese. The app follows your Windows language, uses English for all others, and lets you switch in the settings
@@ -50,11 +50,13 @@ The icon is **green** when active, **gray** when paused and **red** when somethi
 
 Pictures that are already smaller than the chosen resolution are copied at their original size, never enlarged.
 
-### Restoring deleted pictures
+### Recreating deleted copies
 
-Lists every original without a resized version. This only works while the original still exists.
+Deleted a resized copy and want it back? The app lists every original whose copy is missing and resizes the ones you pick again.
 
-![Restoring deleted pictures](docs/images/restore.png)
+This is **not a backup**: the app stores no extra copies of your pictures, so it only works while the original still exists.
+
+![Recreating deleted copies](docs/images/recreate.png)
 
 ## Files
 

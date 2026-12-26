@@ -22,7 +22,7 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyTitle("VRC Screenshot Resizer")]
 [assembly: System.Reflection.AssemblyProduct("VRC Screenshot Resizer")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright © 2026 gireison, MIT License")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
 
 namespace VrcResizer
 {
@@ -881,7 +881,7 @@ namespace VrcResizer
             m.Items.Add(new ToolStripMenuItem(L.T("Create missing pictures now"), null, (s, e) => worker.RequestRescan()));
             m.Items.Add(new ToolStripSeparator());
 
-            m.Items.Add(new ToolStripMenuItem(L.T("Restore deleted pictures…"), null, (s, e) => ShowSettings(1)));
+            m.Items.Add(new ToolStripMenuItem(L.T("Recreate deleted copies…"), null, (s, e) => ShowSettings(1)));
             m.Items.Add(new ToolStripMenuItem(L.T("Settings…"), null, (s, e) => ShowSettings(0)));
 
             miShowLog = new ToolStripMenuItem(L.T("Show log"), null, (s, e) => Shell("notepad.exe", "\"" + Log.FilePath + "\""));
