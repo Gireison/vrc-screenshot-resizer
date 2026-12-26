@@ -185,7 +185,12 @@ namespace VrcResizer
             wide(new Label
             {
                 Text = L.T("Note: After changing the target folder, resolution or format, pictures from the catch-up period are created again. Existing files are kept."),
-                AutoSize = true, MaximumSize = new Size(740, 0), ForeColor = SystemColors.GrayText, Margin = new Padding(3, 10, 3, 6)
+                AutoSize = true, MaximumSize = new Size(740, 0), ForeColor = SystemColors.GrayText, Margin = new Padding(3, 10, 3, 2)
+            });
+            wide(new Label
+            {
+                Text = L.T("Resized copies are kept when you delete an original."),
+                AutoSize = true, MaximumSize = new Size(740, 0), ForeColor = SystemColors.GrayText, Margin = new Padding(3, 2, 3, 6)
             });
 
             var btnSave = MakeButton(L.T("Save"));

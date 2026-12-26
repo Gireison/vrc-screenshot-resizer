@@ -38,6 +38,7 @@ namespace VrcResizer
             { "days back, looking for missing pictures  (0 = off)", "日前までの未処理の画像を探す  (0 = オフ)" },
             { "Program", "プログラム" },
             { "Note: After changing the target folder, resolution or format, pictures from the catch-up period are created again. Existing files are kept.", "注意: 保存先フォルダー、解像度、形式を変更すると、さかのぼり期間内の画像が新しく作り直されます。既存のファイルはそのまま残ります。" },
+            { "Resized copies are kept when you delete an original.", "元画像を削除しても、縮小版は削除されません。" },
             { "Save", "保存" },
             { "Cancel", "キャンセル" },
             { "Setup wizard…", "セットアップウィザード…" },

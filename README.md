@@ -38,7 +38,7 @@ If you'd rather not trust a download, you can [build it yourself](#building).
 
 ## Using it
 
-Right-click the camera icon to reach everything. Double-click it to open the folder with the resized pictures.
+Right-click the camera icon to reach everything. Double-click it to pick a picture and copy it to the clipboard.
 
 ![Tray menu](docs/images/tray-menu.png)
 
@@ -49,6 +49,8 @@ The icon is **green** when active, **gray** when paused and **red** when somethi
 ![Settings window](docs/images/settings.png)
 
 Pictures that are already smaller than the chosen resolution are copied at their original size, never enlarged.
+
+Deleting an original does **not** delete its resized copy. If you want both gone, delete the copy yourself.
 
 ### Recreating deleted copies
 

@@ -847,7 +847,7 @@ namespace VrcResizer
 
             tray = new NotifyIcon { Icon = icoOk, Text = "VRC Screenshot Resizer", Visible = true };
             tray.ContextMenuStrip = BuildMenu();
-            tray.MouseDoubleClick += (s, e) => { if (e.Button == MouseButtons.Left) OpenFolder(cfg.Target); };
+            tray.MouseDoubleClick += (s, e) => { if (e.Button == MouseButtons.Left) ShowClipboard(); };
 
             StartWorker(0, false);
 
@@ -869,10 +869,10 @@ namespace VrcResizer
             m.Items.Add(miStatus);
             m.Items.Add(new ToolStripSeparator());
 
-            var miOpenTarget = new ToolStripMenuItem(L.T("Open target folder"), null, (s, e) => OpenFolder(cfg.Target));
-            miOpenTarget.Font = new Font(m.Font, FontStyle.Bold);
-            m.Items.Add(miOpenTarget);
-            m.Items.Add(new ToolStripMenuItem(L.T("Copy to clipboard…"), null, (s, e) => ShowClipboard()));
+            m.Items.Add(new ToolStripMenuItem(L.T("Open target folder"), null, (s, e) => OpenFolder(cfg.Target)));
+            var miCopy = new ToolStripMenuItem(L.T("Copy to clipboard…"), null, (s, e) => ShowClipboard());
+            miCopy.Font = new Font(m.Font, FontStyle.Bold); // bold = same as double-clicking the icon
+            m.Items.Add(miCopy);
             m.Items.Add(new ToolStripMenuItem(L.T("Open screenshot folder"), null, (s, e) => OpenFolder(cfg.Source)));
             m.Items.Add(new ToolStripSeparator());
 
