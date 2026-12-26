@@ -1,0 +1,7 @@
+# Personal settings and logs (contain folder paths and picture names)
+*.ini
+*.log
+*.log.old
+
+# Build output - attach the exe to a release instead
+*.exe
