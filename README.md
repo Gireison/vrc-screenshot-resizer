@@ -32,9 +32,9 @@ There is nothing to install. The app needs Windows 10 or 11 and uses the .NET Fr
 The exe isn't signed, so Windows may show a warning the first time you start it.
 If you'd rather not trust a download, you can [build it yourself](#building).
 
-| Setup, step 1 | Setup, step 3 |
-|---|---|
-| ![Setup wizard: screenshot folder](docs/images/setup-1.png) | ![Setup wizard: which pictures to resize](docs/images/setup-3.png) |
+| 1. Screenshot folder | 2. Target folder and size | 3. Which pictures |
+|---|---|---|
+| ![Setup wizard: screenshot folder](docs/images/setup-1.png) | ![Setup wizard: target folder, resolution and format](docs/images/setup-2.png) | ![Setup wizard: which pictures to resize](docs/images/setup-3.png) |
 
 ## Using it
 
