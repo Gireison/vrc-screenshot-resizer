@@ -84,7 +84,7 @@ The translations were written by an AI and have not been checked by native speak
 This project is openly vibecoded:
 
 - **Idea, direction and feedback:** gireison
-- **Development:** Claude, the AI model by Anthropic, using Claude Code. It wrote the code, this README and the example pictures.
+- **Development:** Claude, the AI model by Anthropic, using Claude Code. It wrote the code and this README.
 
 The features were tested with automated runs on generated pictures while they were being built. There is no permanent test suite,
 and the code has not had a full review by a human developer. If something doesn't work, please open an issue.
@@ -96,4 +96,4 @@ and the code has not had a full review by a human developer. If something doesn'
 ---
 
 This is an unofficial fan project and is not affiliated with or endorsed by VRChat Inc.
-The pictures shown above are generated examples.
+The VRChat pictures in the screenshots were taken by gireison.
